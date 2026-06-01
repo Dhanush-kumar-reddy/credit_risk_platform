@@ -19,7 +19,7 @@ The objective is to help financial institutions make faster, more transparent, a
 
 ## Business Problem
 
-Banks need to identify customers who are likely to default on loans while maintaining transparency in decision-making.
+Banks need to identify customers who are likely to default while maintaining transparency in lending decisions.
 
 This platform provides:
 
@@ -43,8 +43,6 @@ Outputs include:
 - Risk band
 - Lending recommendation
 
----
-
 ### Portfolio Analytics
 
 Analyze portfolio-level risk through:
@@ -54,8 +52,6 @@ Analyze portfolio-level risk through:
 - Income analysis
 - Credit exposure metrics
 
----
-
 ### Model Explainability
 
 SHAP-based explainability provides:
@@ -63,8 +59,6 @@ SHAP-based explainability provides:
 - Global feature importance
 - Customer-level risk drivers
 - Transparent model decisions
-
----
 
 ### SQL Analytics
 
@@ -76,8 +70,6 @@ Examples:
 - Average income
 - Default statistics
 - Risk segment analysis
-
----
 
 ### Talk-To-Data (LLM Powered)
 
@@ -95,11 +87,9 @@ Natural Language Question
 → SQLite Execution  
 → Results Display
 
----
-
 ### Business Rules Engine
 
-Generates human-readable business rules based on model insights and important risk features.
+Generates human-readable business rules based on model insights.
 
 Example rules:
 
@@ -222,9 +212,9 @@ Download the dataset from Kaggle:
 
 https://www.kaggle.com/competitions/home-credit-default-risk
 
-Place the required CSV files inside the `data/` directory before running the data processing and training pipeline.
+Place the required CSV files inside the `data/` directory.
 
-Required datasets include:
+Required files:
 
 - application_train.csv
 - application_test.csv
@@ -234,6 +224,58 @@ Required datasets include:
 - installments_payments.csv
 - POS_CASH_balance.csv
 - credit_card_balance.csv
+
+---
+
+## Reproducing the Pipeline
+
+### 1. Build Features
+
+Run the feature engineering pipeline to generate:
+
+```text
+data/train_fe.csv
+```
+
+### 2. Train Model
+
+```bash
+python -m src.ml.train
+```
+
+Generates:
+
+```text
+models/lightgbm_credit_risk.pkl
+models/encoders.pkl
+models/categorical_cols.pkl
+```
+
+### 3. Evaluate Model
+
+```bash
+python -m src.ml.evaluate
+```
+
+### 4. Generate Business Rules
+
+```bash
+python -m src.ml.generate_rules
+```
+
+Generates:
+
+```text
+data/business_rules.csv
+```
+
+### 5. Build SQLite Database
+
+Run the database creation pipeline to generate:
+
+```text
+data/credit_risk.db
+```
 
 ---
 
@@ -297,3 +339,5 @@ http://localhost:8501
 ## Author
 
 Dhanush Kumar
+
+NeoStats Analytics – AI Engineer Assignment
